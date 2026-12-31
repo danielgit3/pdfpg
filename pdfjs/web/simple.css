@@ -1,0 +1,20 @@
+/* pdfpg: simplified toolbar. Shows page navigation, rotate, zoom out/in, full screen, print, download.
+   Everything else in the stock PDF.js toolbar is hidden (the elements stay in the page so the viewer keeps working). */
+#viewsManagerToggleButton,        /* sidebar */
+#viewFindButton,                  /* search button (Ctrl+F still works) */
+#editorModeButtons,               /* highlight / text / draw / image tools */
+#editorModeSeparator,
+#secondaryToolbarToggle,          /* "more tools" menu */
+.verticalToolbarSeparator {
+  display: none !important;
+}
+/* the two buttons moved out of the menu need their icons */
+#pageRotateCw::before {
+  -webkit-mask-image: var(--secondaryToolbarButton-rotateCw-icon);
+          mask-image: var(--secondaryToolbarButton-rotateCw-icon);
+}
+#presentationMode::before {
+  -webkit-mask-image: var(--toolbarButton-presentationMode-icon);
+          mask-image: var(--toolbarButton-presentationMode-icon);
+}
+#pageRotateCw > span, #presentationMode > span { display: none; }   /* icon only, like Canvas */
