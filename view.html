@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Opening PDF…</title>
+<!-- Short links:  view.html?pdf=bailey.pdf&page=10   (page = page number shown in the viewer) -->
+<script>
+  var q = new URLSearchParams(location.search);
+  var pdf = q.get('pdf') || 'bailey.pdf';
+  if (!/^[A-Za-z0-9_.\-]+\.pdf$/i.test(pdf)) pdf = 'bailey.pdf';   // only PDFs in this site's top folder
+  var page = parseInt(q.get('page'), 10); if (!(page > 0)) page = 1;
+  location.replace('pdfjs/web/viewer.html?file=' + encodeURIComponent('../../' + pdf) + '#page=' + page + '&zoom=page-width');
+</script>
+<noscript><p>JavaScript is needed. <a href="pdfjs/web/viewer.html?file=../../bailey.pdf">Open the book</a>.</p></noscript>
